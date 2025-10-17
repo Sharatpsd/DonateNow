@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<!-- Include Google Fonts for stylish, professional font -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Global Styles */
+    body {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.6;
+        color: #cccccc;
+        background-color: #121212;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        color: #007bff;
+        font-weight: 700;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+
+    p {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .typing-effect {
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 2px solid #007bff;
+        margin: 0 auto;
+        display: inline-block;
+        animation: typing 3.5s steps(40, end) forwards, blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+        from, to { border-color: transparent; }
+        50% { border-color: #007bff; }
+    }
+
+    /* Snowfall Animation (Updated for smaller and slower effect) */
+    .snowflakes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        opacity: 0.5;  /* Slightly lower opacity for a subtler effect */
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -10%;
+        font-size: 1rem;  /* Base size adjusted slightly smaller */
+        color: #fff;
+        user-select: none;
+        animation: snowflakes-fall linear infinite, snowflakes-shake ease-in-out infinite;
+    }
+
+    @keyframes snowflakes-fall {
+        0% { top: -10%; }
+        100% { top: 100%; }
+    }
+
+    @keyframes snowflakes-shake {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(40px); }  /* Reduced shake for slower effect */
+        100% { transform: translateX(0); }
+    }
+
+    /* Button Styling */
+    .btn-primary, .btn-danger {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        transition: transform 0.3s, box-shadow 0.3s;
+        font-size: 1.1rem;
+        border-radius: 25px;
+        padding: 10px 20px;
+        margin-top: 30px;
+        text-decoration: none;
+        color: #ffffff;
+    }
+
+    .btn-primary:hover, .btn-danger:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        background-color: #0056b3;
+    }
+
+    .btn-danger:hover {
+        background-color: #bb2d3b;
+    }
+</style>
+
+<!-- Snowflakes Container -->
+<div class="snowflakes" aria-hidden="true" id="snowflakes-container">
+    {% for i in "12345678901234567890"|make_list %}  <!-- Generates 20 snowflakes -->
+    <div class="snowflake">❄</div>
+    {% endfor %}
+</div>
+
+<!-- JavaScript to Randomize Snowflakes (Updated for smaller and slower) -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const snowflakes = document.querySelectorAll('.snowflake');
+
+        snowflakes.forEach((flake, index) => {
+            const randomDelay = Math.random() * 5;  // Shorter random delay for variety, but overall slower
+            const randomDuration = 10 + Math.random() * 10;  // Slower fall duration: 10-20 seconds
+            const randomSize = 0.5 + Math.random() * 1.0;  // Smaller sizes: 0.5-1.5rem
+            const randomShakeWidth = 20 + Math.random() * 40;  // Smaller shake width for slower effect
+
+            flake.style.animationDelay = `${randomDelay}s, ${randomDelay}s`;
+            flake.style.animationDuration = `${randomDuration}s, 3s`;  // Slower shake duration
+            flake.style.fontSize = `${randomSize}rem`;
+            flake.style.left = `${Math.random() * 100}vw`;
+
+            const shakeKeyframes = `
+                @keyframes snowflakes-shake-${index} {
+                    0% { transform: translateX(0); }
+                    50% { transform: translateX(${randomShakeWidth}px); }
+                    100% { transform: translateX(0); }
+                }
+            `;
+            const styleSheet = document.createElement('style');
+            styleSheet.innerHTML = shakeKeyframes;
+            document.head.appendChild(styleSheet);
+            flake.style.animation = `snowflakes-fall ${randomDuration}s linear infinite, snowflakes-shake-${index} 3s ease-in-out infinite`;
+        });
+    });
+</script>
+
+<!-- Hero Section -->
+<section class="container mb-5 p-5 text-center position-relative" style="background-color: #121212; color: #ffffff; min-height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <div class="row shadow-sm rounded py-5" style="position: relative; z-index: 1; width: 100%; text-align: center;">
+        <div class="col-lg-12 d-flex align-items-center justify-content-center flex-column">
+            <h2 class="mb-4 typing-effect">Welcome to DonateNow BD</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto; color: #ffffff;">Join us in reducing wastage of essential items and making a positive impact. Help others selflessly and give without expecting anything in return.</p>
+            <a href="{% url 'login_donor' %}" class="btn btn-primary btn-lg" style="background-color: #007bff; border-color: #007bff; font-weight: 700;">Join now</a>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- Donation & Volunteer Section -->
+<section id="dovo" style="background-color: #121212; color: #ffffff; padding: 50px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase">Donation & Volunteer</h2>
+            <h3 class="section-subheading">Empower communities through your contributions.</h3>
+        </div>
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; text-center p-4; transition: transform 0.3s; border-radius: 10px; padding: 20px;">
+                    <h5 class="card-title mt-3" style="color: #007bff;">The Best Way to Help Others</h5>
+                    <p class="mb-4">Become part of our mission and contribute to meaningful change.</p>
+                    <a href="{% url 'login_donor' %}" class="btn btn-primary btn-lg btn-block" style="background-color: #007bff; border-color: #007bff; font-weight: 700;">Donate Now</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; text-center p-4; transition: transform 0.3s; border-radius: 10px; padding: 20px;">
+                    <h5 class="card-title mt-3" style="color:#007bff;">Become a Volunteer Today</h5>
+                    <p class="mb-4" style="color: #ffffff;">Your time and skills can transform lives—join our team now.</p>
+                    <a href="{% url 'login_volunteer' %}" class="btn btn-danger btn-lg btn-block" style="background-color: #007bff; border-color: #007bff; font-weight: 700;">Become Volunteer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- About Section -->
+<section class="page-section" id="about" style="background-color: #121212; color: #ffffff; padding: 50px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase">About Us</h2>
+            <h3 class="section-subheading">Our mission to connect donors and volunteers for community impact.</h3>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; transition: transform 0.3s; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <div class="card-body text-center">
+                        <i class="fas fa-hands-helping fa-3x mb-3" style="color: #007bff;"></i>
+                        <h4 style="color: #007bff;">Donation</h4>
+                        <p>Companies and individuals are increasingly expected to contribute to society. Our donation program enables you to donate items that directly support those in need, fostering sustainable community development.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; transition: transform 0.3s; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x mb-3" style="color:#007bff;"></i>
+                        <h4 style="color: #007bff;">Volunteer</h4>
+                        <p>Volunteers bring valuable skills and passion to our initiatives. Join us to enhance your abilities while making a tangible difference in people's lives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<!-- Contact Section -->
+<section id="contact" style="background-color: #121212; color: #ffffff; padding: 50px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase">Contact Us</h2>
+            <h3 class="section-subheading">Get in touch for more information.</h3>
+        </div>
+        <div class="row mb-5 contact-card align-items-center text-center">
+            <div class="col-xl-3 col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <i class="fa fa-phone-square fa-2x mb-2" style="color: #007bff;"></i>
+                    <div class="contact-head" style="color: #007bff;">Contact</div>
+                    <div class="contact-text" style="color: #cccccc;">
+                        <a href="tel:01783720914" style="color: white; text-decoration: none;">01783720914</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <i class="fa fa-envelope fa-2x mb-2" style="color: #007bff;"></i>
+                    <div class="contact-head" style="color: #007bff;">Send Mail</div>
+                    <div class="contact-text" style="color: #cccccc;">
+                        <a href="mailto:sharatacharjee6@gmail.com" style="color: white; text-decoration: none;">sharatacharjee6@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <i class="fa fa-address-book fa-2x mb-2" style="color: #007bff;"></i>
+                    <div class="contact-head" style="color: #007bff;">Office Address</div>
+                    <div class="contact-text" style="color: #cccccc;">Dhaka, Bangladesh</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6">
+                <div class="card" style="background-color: #1c1c1c; color: #ffffff; border: none; border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+                    <i class="fa fa-clock-o fa-2x mb-2" style="color: #007bff;"></i>
+                    <div class="contact-head" style="color: #007bff;">Office Hours</div>
+                    <div class="contact-text" style="color: #cccccc;">10:00 AM to 4:00 PM</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock main %}
